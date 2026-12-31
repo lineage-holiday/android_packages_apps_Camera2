@@ -26,6 +26,7 @@ import com.android.camera.one.config.OneCameraFeatureConfig.HdrPlusSupportLevel;
 import com.android.camera.util.ApiHelper;
 import com.android.camera.util.GcamHelper;
 import com.android.camera.util.GservicesHelper;
+import com.android.ex.camera2.portability.util.SystemProperties;
 import com.google.common.base.Function;
 import com.google.common.base.Optional;
 
@@ -40,8 +41,10 @@ public class OneCameraFeatureConfigCreator {
      */
     public static OneCameraFeatureConfig createDefault(ContentResolver contentResolver,
             MemoryManager memoryManager) {
-        // Enable CaptureModule on all M devices.
-        boolean useCaptureModule = true;
+        // Enable CaptureModule on all M devices, except those that force the
+        // old camera API. CaptureModule only works with the camera2 API.
+        boolean useCaptureModule =
+                !"1".equals(SystemProperties.get("camera2.portability.force_api", "0"));
         Log.i(TAG, "CaptureModule? " + useCaptureModule);
 
         // HDR+ has multiple levels of support.
